@@ -7,7 +7,10 @@ const manrope = Manrope({ subsets: ["latin", "cyrillic"], variable: "--font-manr
 const unbounded = Unbounded({ subsets: ["latin", "cyrillic"], variable: "--font-unbounded", display: "swap", weight: ["500", "600", "700"] });
 
 export const metadata: Metadata = {
-  metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000"),
+  metadataBase: new URL(
+    process.env.NEXT_PUBLIC_SITE_URL ??
+      (process.env.VERCEL_PROJECT_PRODUCTION_URL ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}` : "http://localhost:3000"),
+  ),
   title: "The Bull — мужская одежда в Бишкеке",
   description: "Streetwear и smart-casual: наличие по филиалам Бишкека, бронь на 24 часа, доставка по Кыргызстану и Казахстану.",
   icons: { icon: "/bull-logo.jpg" },
